@@ -19,15 +19,19 @@ import firebaseIcon from "@/assets/firebase.png";
 import figmaIcon from "@/assets/figma.png";
 import canvaIcon from "@/assets/canva.png";
 import photoshopIcon from "@/assets/photoshop.png";
+import cursorIcon from "@/assets/Cursor.png";
+import opencodeIcon from "@/assets/opencode.png";
 import gitIcon from "@/assets/git.png";
-// import githubIcon from "@/assets/github.png";
+import githubIcon from "@/assets/github-icon.png";
 import vercelIcon from "@/assets/vercel.png";
-// import netlifyIcon from "@/assets/netlify.png";
+import netlifyIcon from "@/assets/netlify.png";
 import cpanelIcon from "@/assets/cpanel.png";
 import hpanelIcon from "@/assets/hpanel.png";
 // import webuzoIcon from "@/assets/webuzo.png";
 import vpsIcon from "@/assets/vps.png";
 import linuxIcon from "@/assets/linux.png";
+import postmanIcon from "@/assets/postman.svg";
+import apidogIcon from "@/assets/apidog.png";
 import jwt from "@/assets/jwt.png";
 import nextauth from "@/assets/next-auth.png";
 import betterauth from "@/assets/better-auth.png";
@@ -37,7 +41,7 @@ import {
     Code2,
     LayoutPanelLeft,
     Server,
-    Palette,
+    Wrench,
     Rocket,
     Sparkles,
     BadgeCheck,
@@ -48,7 +52,7 @@ import {
     type LucideIcon,
 } from "lucide-react";
 
-type SkillIcon = StaticImageData | LucideIcon;
+type SkillIcon = StaticImageData | LucideIcon | string;
 
 interface SkillItem {
     name: string;
@@ -122,9 +126,7 @@ const skillCategories: SkillCategory[] = [
             { name: "cPanel", icon: cpanelIcon },
             // { name: "Webuzo", icon: webuzoIcon },
             { name: "Vercel", icon: vercelIcon },
-            // { name: "Netlify", icon: netlifyIcon },
-            { name: "Git", icon: gitIcon },
-            // { name: "GitHub", icon: githubIcon },
+            { name: "Netlify", icon: netlifyIcon },
             { name: "Linux", icon: linuxIcon },
         ],
     },
@@ -145,6 +147,8 @@ const skillCategories: SkillCategory[] = [
             { name: "Mongoose", icon: mongooseIcon },
             { name: "PostgreSQL", icon: postgresqlIcon },
             { name: "Prisma", icon: prismaIcon },
+            { name: "Postman", icon: postmanIcon },
+            { name: "Apidog", icon: apidogIcon },
         ],
     },
     {
@@ -163,8 +167,8 @@ const skillCategories: SkillCategory[] = [
         ],
     },
     {
-        title: "Design Tools",
-        icon: Palette,
+        title: "Tools",
+        icon: Wrench,
         color: {
             border: "border-pink-500/40",
             bg: "bg-pink-500/10",
@@ -174,6 +178,11 @@ const skillCategories: SkillCategory[] = [
             { name: "Figma", icon: figmaIcon },
             { name: "Canva", icon: canvaIcon },
             { name: "Adobe Photoshop", icon: photoshopIcon },
+            { name: "Cursor", icon: cursorIcon },
+            { name: "OpenCode", icon: opencodeIcon },
+            { name: "Git", icon: gitIcon },
+            { name: "GitHub", icon: githubIcon },
+            { name: "Copilot", icon: Sparkles },
         ],
     },
     {
@@ -193,8 +202,11 @@ const skillCategories: SkillCategory[] = [
     },
 ];
 
-const isImageIcon = (icon: SkillIcon): icon is StaticImageData =>
-    typeof icon === "object" && icon !== null && "src" in icon;
+const isImageIcon = (
+    icon: SkillIcon,
+): icon is StaticImageData | string =>
+    typeof icon === "string" ||
+    (typeof icon === "object" && icon !== null && "src" in icon);
 
 const Skill = () => {
     return (
