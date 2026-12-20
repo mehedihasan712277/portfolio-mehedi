@@ -1,5 +1,5 @@
 import Image, { StaticImageData } from "next/image";
-import { Briefcase, MapPin, Clock, Globe } from "lucide-react";
+import { MapPin, Clock, Globe } from "lucide-react";
 import {
     Dialog,
     DialogContent,
@@ -57,64 +57,54 @@ const ExperienceCard = ({ info }: ExperienceCardProps) => {
     const jobTypeColor = jobTypeColorMap[info.jobType] ?? defaultBadgeColor;
 
     return (
-        <div className="group relative flex flex-col justify-between border border-border/60 bg-card/40 gap-6 rounded-3xl   p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-card/70 hover:shadow-xl hover:shadow-black/20 sm:p-8">
-            {/* content */}
-            <div className="relative flex flex-col gap-3">
-                {/* time badge */}
-                <span className="w-fit rounded-full border border-border/60 px-3 py-0.5 text-[11px] font-medium tracking-widest text-muted-foreground uppercase transition-colors duration-300 group-hover:border-accent group-hover:text-foreground">
+        <div className="group relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-border/60 bg-card/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:bg-card/70 hover:shadow-xl hover:shadow-black/10 sm:p-7">
+            <div className="absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-accent/70 via-accent/20 to-transparent" />
+            <div className="relative flex flex-col gap-5">
+                <span className="w-fit rounded-full border border-border/60 bg-background/40 px-3 py-1 text-[11px] font-medium tracking-wide text-muted-foreground transition-colors duration-300 group-hover:border-accent/50 group-hover:text-foreground">
                     {info.time}
                 </span>
 
-                {/* role + icon */}
-                <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-xl leading-snug tracking-tight text-foreground">
-                        {info.role}
-                    </h3>
-                    <span className="shrink-0 text-muted-foreground transition-colors duration-300 group-hover:text-foreground">
-                        <Briefcase className="size-5" />
-                    </span>
-                </div>
-
-                {/* company - logo + name */}
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-4">
                     <Image
                         src={info.logo}
                         alt={`${info.company} logo`}
-                        width={28}
-                        height={28}
-                        className="size-7 shrink-0 rounded-md object-contain"
+                        width={48}
+                        height={48}
+                        className="size-12 shrink-0 rounded-xl border border-border/60 bg-background p-1.5 object-contain"
                     />
-
-                    {info.companyLink ? (
-                        <a
-                            href={info.companyLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-fit border-b border-foreground/30 text-base font-semibold text-foreground transition-colors duration-200 hover:border-foreground hover:text-foreground"
-                        >
-                            {info.company}
-                        </a>
-                    ) : (
-                        <p className="text-base font-semibold text-foreground">
-                            {info.company}
-                        </p>
-                    )}
+                    <div className="min-w-0">
+                        <h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
+                            {info.role}
+                        </h3>
+                        {info.companyLink ? (
+                            <a
+                                href={info.companyLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-1 inline-block max-w-full truncate border-b border-transparent text-sm font-medium text-muted-foreground transition-colors duration-200 hover:border-foreground/50 hover:text-foreground"
+                            >
+                                {info.company}
+                            </a>
+                        ) : (
+                            <p className="mt-1 truncate text-sm font-medium text-muted-foreground">
+                                {info.company}
+                            </p>
+                        )}
+                    </div>
                 </div>
 
-                {/* description */}
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="text-sm leading-6 text-muted-foreground">
                     {info.companyDescription}
                 </p>
             </div>
 
-            {/* bottom row */}
-            <div className="relative flex justify-between items-center gap-3 border-t border-border/60 pt-4 transition-colors duration-300 group-hover:border-accent">
+            <div className="relative flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-4 transition-colors duration-300 group-hover:border-accent/50">
                 <Dialog>
                     <DialogTrigger
                         render={
                             <button
                                 type="button"
-                                className="bg-card px-4 py-1.5 rounded-full cursor-pointer text-[10px] border border-border tracking-widest text-muted-foreground uppercase transition-colors duration-300 hover:text-accent group-hover:text-foreground"
+                                className="cursor-pointer rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs font-medium text-muted-foreground transition-colors duration-300 hover:border-accent/60 hover:text-foreground"
                             >
                                 Details
                             </button>
@@ -197,18 +187,17 @@ const ExperienceCard = ({ info }: ExperienceCardProps) => {
                     </DialogContent>
                 </Dialog>
 
-                {/* location + job type */}
-                <div className="flex flex-wrap items-center gap-2 xl:gap-3">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <span
-                        className={`inline-flex items-center gap-1 text-sm  ${locationColor}`}
+                        className={`inline-flex items-center gap-1.5 text-xs font-medium ${locationColor}`}
                     >
-                        <MapPin className="size-3.5" />
+                        <MapPin className="size-3.5 shrink-0" />
                         {info.location}
                     </span>
                     <span
-                        className={`inline-flex items-center gap-1 text-sm  ${jobTypeColor}`}
+                        className={`inline-flex items-center gap-1.5 text-xs font-medium ${jobTypeColor}`}
                     >
-                        <Clock className="size-3.5" />
+                        <Clock className="size-3.5 shrink-0" />
                         {info.jobType}
                     </span>
                 </div>
