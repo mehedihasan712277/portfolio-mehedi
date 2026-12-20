@@ -2,6 +2,7 @@ import { StaticImageData } from "next/image";
 import freelanceIcon from "@/assets/client.png";
 import outlierIcon from "@/assets/outlier.jpg";
 import bigmodIcon from "@/assets/bigmod.jpg";
+import brainifyIcon from "@/assets/brainify_technology.jpeg";
 import ExperienceCard from "./ExperienceCard";
 
 const data: {
@@ -24,8 +25,33 @@ const data: {
     };
 }[] = [
     {
+        _id: "4",
+        time: "October 1, 2026 - Present",
+        company: "Brainify Technology",
+        companyDescription:
+            "An AI software company building AI agents, automation, and custom AI software for startups, SMBs, and enterprises.",
+        role: "Software Engineer Intern",
+        companyLink: "https://www.brainify.tech",
+        logo: brainifyIcon,
+        location: "On site",
+        jobType: "Intern",
+        details: {
+            section1Title: "Company Details",
+            companyWebsite: "https://www.brainify.tech",
+            companyLocation: "Onsite",
+            section1Content:
+                "Brainify Technology is an AI software company that builds AI agents, automation, and custom AI software for startups, SMBs, and enterprises. The company combines deep engineering expertise with applied AI to help businesses adopt AI and ship intelligent software that accelerates growth.",
+            section2Title: "My Role",
+            section2Content: [
+                "Worked on various types of AI-based applications",
+                "Added new features to existing applications",
+                "Tested software behavior from the end-user perspective",
+            ],
+        },
+    },
+    {
         _id: "1",
-        time: "April 2026 - Present",
+        time: "May 2026 - September 2026",
         company: "Bigmod Technologies",
         companyDescription:
             "A software company where I am working remotely as a Frontend Developer, contributing to web projects.",
